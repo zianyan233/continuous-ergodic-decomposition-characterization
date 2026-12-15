@@ -1,0 +1,5 @@
+Permutation systems through five points, exact slope tests: 83592
+Multivalued closed relations, exact slope tests: 405
+Periodic and fixed orbit separation, block lengths 1 through 128: PASS
+Horocycle adjoint polynomial, nilpotence and 41 evaluations: PASS
+All finite checks passed.

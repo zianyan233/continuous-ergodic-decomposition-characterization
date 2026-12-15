@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1.02in,vmargin=1.01in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,69,107}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yuanhongde Wang},
+pdftitle={Continuous ergodic decompositions and a single test measure}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathcal E}
+\newcommand{\M}{\mathcal M}
+\newcommand{\I}{\mathcal I}
+\newcommand{\A}{\mathcal A}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\n}{\mathfrak n}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\diam}{diam}
+\title{Continuous ergodic decompositions\\and a single test measure}
+\author{Yuanhongde Wang}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 8.5 of Kra, Moreira, Richter and Robertson by
+characterizing the compact metric systems for which every invariant
+probability admits a continuous ergodic decomposition. One countable
+mixture of ergodic probabilities detects the property. The same measure
+simultaneously realizes the largest essential uniform error of every
+continuous candidate for every invariant conditional expectation of a
+continuous function. We compute the sharp error at any prescribed
+Lipschitz constant. For the homogeneous examples suggested in the
+question we prove a separate positive result with invariant volume.
+It applies to all affine diffeomorphisms of compact Lie homogeneous
+spaces carrying such volume, including horocycle time maps. On a
+diagonal horocycle system a different invariant probability fails the test.
+\end{abstract}
+
+\section{The two measure conventions}
+Let $X$ be a nonempty compact metric space, $T$ a homeomorphism,
+$\M_T$ its invariant Borel probabilities and $\E$ the ergodic ones.
+Write $\M(X)$ for all Borel probabilities with the weak topology,
+$\I$ for the invariant Borel sets, and $P_\mu f=E_\mu(f\mid\I)$.
+We use real continuous functions throughout. Real and imaginary parts
+give the complex version.
+
+Kra, Moreira, Richter and Robertson \cite[Question 8.5]{K} ask which
+other classes of systems always admit a continuous ergodic decomposition.
+In their Definition 6.1 the map from $X$ into $\M(X)$ must be continuous
+and represent the ergodic decomposition almost everywhere. Ergodicity
+of its values is required only almost everywhere. By their Lemma 6.2
+this amounts to a continuous representative for $P_\mu f$ for every
+$f\in C(X)$. Write $C(\mu)$ for this property.
+
+The distinction between two quantifiers matters here. In \cite[Lemma 6.7]{K}
+the nilsystem carries Haar probability. In the discussion of distal
+systems following Question 8.5 the measure can be chosen freely.
+We treat both readings. Our first result gives a classification purely
+in terms of $(X,T)$. Put
+\[
+ \A=\{(x,\nu):\nu\in\E,\ x\in\supp\nu\},\qquad
+ Y=\overline{\bigcup_{\nu\in\E}\supp\nu}.
+\]
+Closures of relations are taken in $X\times\M(X)$. The closed invariant
+set $Y$ is the measure centre. Every invariant probability is supported
+there by ergodic decomposition. A relation is single-valued if each of
+its vertical sections contains at most one point.
+
+Uniform convergence of averages is studied in \cite{DW,XZ}.
+We deduce it on the measure centre from a single measure.
+For homogeneous flows see Starkov \cite{Starkov}. Our discrete
+affine argument uses Moore's theorem \cite{Moore} and gives a
+Lipschitz estimate for the projection.
+
+\newpage
+\begin{theorem}\label{thm:main}
+There is a probability $\mu_*=\sum_{j\ge1}2^{-j}\nu_j$, with
+$\nu_j\in\E$, such that the following are equivalent.
+\begin{enumerate}
+\item $C(\mu)$ holds for every $\mu\in\M_T$.
+\item $C(\mu_*)$ holds.
+\item $\overline{\A}$ is single-valued.
+\item For every $f\in C(Y)$, the averages
+$N^{-1}\sum_{n=0}^{N-1} f\circ T^n$ converge uniformly on $Y$.
+\end{enumerate}
+The same $\mu_*$ works simultaneously for all $f,u\in C(X)$ in
+\begin{equation}\label{eq:univ}
+ \|P_{\mu_*}f-u\|_{L^\infty(\mu_*)}
+ =\sup_{\mu\in\M_T}\|P_\mu f-u\|_{L^\infty(\mu)}
+ =\sup_{(x,\nu)\in\A}|\nu(f)-u(x)|.
+\end{equation}
+Here $\nu(f)=\int f\,d\nu$.
+\end{theorem}
+
+\section{Incidence and the test measure}
+For each $\mu\in\M_T$ choose a Borel version $x\mapsto k_\mu(x)$ of
+its ergodic decomposition. Put
+\[
+ R_\mu=\supp\big((x\mapsto(x,k_\mu(x)))_*\mu\big).
+\]
+This compact set is independent of the version. Its first projection is
+$\supp\mu$, since a continuous image of the support of a probability on
+a compact metric space is the support of its image.
+
+\begin{lemma}\label{lem:single}
+$C(\mu)$ holds if and only if $R_\mu$ is single-valued. Moreover
+$R_\mu\subseteq\overline{\A}$, and for $f,u\in C(X)$
+\begin{equation}\label{eq:err}
+ \|P_\mu f-u\|_{L^\infty(\mu)}
+   =\max_{(x,\nu)\in R_\mu} |\nu(f)-u(x)|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A continuous version has closed graph containing the joint law almost
+surely and hence containing its support. Conversely, a single-valued
+compact relation projects homeomorphically onto its domain. Its
+second coordinate then gives a continuous map on $\supp\mu$ equal
+almost surely to $k_\mu$. Evaluating against any $f$ and applying
+Tietze extension yields the assertion by \cite[Lemma 6.2]{K}.
+For \eqref{eq:err} take the essential supremum of a continuous function
+of the pair. Every neighbourhood of a support point has positive mass.
+
+For the inclusion, take a countable base of open sets $B$. For each
+such $B$, the event $k_\mu(x)(B)=0$ agrees modulo null sets with an
+invariant event by the conditional expectation identity for $1_B$.
+Consequently
+\[
+ \mu\{x\in B:k_\mu(x)(B)=0\}
+ =\int_{\{k_\mu(x)(B)=0\}}k_\mu(x)(B)\,d\mu(x)=0.
+\]
+Thus $x\in\supp k_\mu(x)$ almost surely. Almost every component is
+ergodic, which proves the inclusion.
+\end{proof}
+
+
+There is also a description using only the distribution of component
+measures. Let $\lambda_\mu=(k_\mu)_*\mu$ and
+$D_\mu=\E\cap\supp\lambda_\mu$. Then
+\begin{equation}\label{eq:distribution}
+ R_\mu=\overline{\{(x,\nu):\nu\in D_\mu,\ x\in\supp\nu\}} .
+\end{equation}
+Indeed the set inside the closure has full joint measure by the
+preceding proof. For the other inclusion let $(x,\nu)$ be in this
+set and take open neighbourhoods $U$ of $x$ and $V$ of $\nu$.
+By the conditional expectation identity, the joint mass of $U\times V$
+equals
+\[
+ \int_V \eta(U)\,d\lambda_\mu(\eta).
+\]
+Here $\{k_\mu\in V\}$ is invariant modulo null sets, as follows by
+testing a countable family of continuous functions generating the weak
+topology. Since $\nu(U)>0$, lower semicontinuity gives a neighbourhood
+of $\nu$ in $V$ on which $\eta(U)>\nu(U)/2$. It has positive
+$\lambda_\mu$-mass, proving \eqref{eq:distribution}. Thus when testing
+a given probability one only needs the supports of the ergodic
+components in the support of its component law, with the indicated
+closure. Exceptional limits need not themselves be ergodic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose a dense sequence $(x_j,\nu_j)$ in $\A$, possible by second
+countability. Repetitions are harmless. Form $\mu_*$ as in the theorem.
+For every $j$, $\nu_j\ll\mu_*$. Almost every point for $\nu_j$ is
+generic both for $\nu_j$ and for its $\mu_*$-component, by the
+pointwise ergodic theorem applied on a countable dense set of
+observables. Hence $k_{\mu_*}(x)=\nu_j$ for $\nu_j$-almost every $x$.
+The joint law is $\sum_j2^{-j}\nu_j\otimes\delta_{\nu_j}$.
+Its support contains every $(x_j,\nu_j)$, so
+\begin{equation}\label{eq:full}
+ R_{\mu_*}=\overline{\A}.
+\end{equation}
+Any strictly positive probability weights work. In fact any sequence
+$\nu_j$ dense in $\E$ suffices. In that case the same genericity
+argument gives $\lambda_{\mu_*}=\sum_j 2^{-j}\delta_{\nu_j}$, so
+$D_{\mu_*}=\E$ and \eqref{eq:distribution} gives \eqref{eq:full}.
+Lemma~\ref{lem:single}
+now proves \eqref{eq:univ} and the equivalence of (1)--(3).
+
+Assume (3). The first projection of $\overline{\A}$ is $Y$. Write
+$\kappa:Y\to\M(X)$ for the resulting continuous map. Each value
+is supported on $Y$, by closedness of this condition. Since
+$(x,\nu)\mapsto(Tx,\nu)$ preserves $\A$ in both directions,
+$\kappa(Tx)=\kappa(x)$. For $f\in C(Y)$ put $v(x)=\kappa(x)(f)$.
+Then $v$ is continuous and invariant, and on the support of each
+$\nu\in\E$ it equals $\nu(f)$. Thus $\rho(f-v)=0$ for every invariant
+probability $\rho$ on $Y$. If averages of $f-v$ failed to converge
+uniformly to zero, there would be orbit segments of lengths tending
+to infinity with absolute average bounded away from zero. A weak
+limit along a subsequence of their empirical measures would be
+invariant by telescoping and would contradict the zero integral.
+This proves (4). Conversely, the uniform limit for $f|_Y$ agrees
+$\mu$-almost everywhere with $P_\mu f$ for every invariant $\mu$.
+Extend it continuously from $Y$ to $X$ to obtain (1).
+\end{proof}
+
+\begin{corollary}\label{cor:mod}
+For any compatible metric $\rho$ on $\M(X)$, the universal property
+is equivalent to
+\[
+ \lim_{\delta\downarrow0}
+ \sup\{\rho(\nu,\eta):\nu,\eta\in\E,\
+          d(\supp\nu,\supp\eta)<\delta\}=0,
+\]
+where $d(A,B)=\inf\{d(a,b):a\in A,\ b\in B\}$.
+\end{corollary}
+\begin{proof}
+Uniform continuity of $\kappa$ gives necessity. If two different labels
+occur over one base point of $\overline{\A}$, approximate both pairs
+by elements of $\A$. Their base points approach one another while
+the label distances stay bounded below.
+\end{proof}
+
+\section{Sharp approximation and a countable obstruction}\label{sec:sharp}
+For a nonempty compact $R\subset X\times\M(X)$ and $L\ge0$ write
+\[
+ b_L(R,f)=\tfrac12\max_{(x,\nu),(y,\eta)\in R}
+ \big\{|\nu(f)-\eta(f)|-L d(x,y)\big\}.
+\]
+The diagonal gives nonnegativity. The next formula uses a scalar
+McShane envelope \cite{McShane} for possibly conflicting data.
+\begin{theorem}\label{thm:sharp}
+For $R=R_\mu$ one has
+\[
+ \min_{\Lip(u)\le L}\|P_\mu f-u\|_{L^\infty(\mu)}=b_L(R,f).
+\]
+For $R=\overline{\A}$ the same formula holds with the error replaced
+by its supremum over all invariant $\mu$. In either case the infimum
+of the corresponding error over all $u\in C(X)$ is
+\begin{equation}\label{eq:diam}
+ \tfrac12\max_{x\in\operatorname{pr}_1 R}
+      \diam\{\nu(f):(x,\nu)\in R\}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+By \eqref{eq:err} and \eqref{eq:univ}, error at most $r$ means that
+$|u(x)-\nu(f)|\le r$ on $R$. Two such constraints give
+$|\nu(f)-\eta(f)|\le 2r+Ld(x,y)$. Conversely, when these inequalities
+hold, the $L$-Lipschitz function
+\[
+ u(z)=\min_{(y,\eta)\in R}\{\eta(f)+r+L d(z,y)\}
+\]
+is at most $\nu(f)+r$ at each constrained $x$, by taking $(y,\eta)=(x,\nu)$.
+Every term there is at least $\nu(f)-r$. This proves attainment at
+$r=b_L(R,f)$.
+
+Two labels at the same point give \eqref{eq:diam} as a lower bound
+even for unrestricted functions. As $L\to\infty$ the maximizing pairs
+in $b_L$ have $Ld(x,y)\le 2\|f\|_\infty$. Along a convergent
+subsequence their limiting base points coincide. Dropping the
+nonpositive penalty gives the reverse inequality in the limit.
+\end{proof}
+
+\begin{example}\label{ex:cycles}
+In the two-sided binary shift take the closure of the union of the
+periodic orbits of $(0^m1^m)^\infty$, $m\ge1$. The other points are
+the two constant sequences and the translates of the two sequences
+with just one transition. Indeed, along unbounded block lengths any
+fixed window eventually has at most one transition. Each indicated
+limit occurs by moving the origin. This is a countable space, and
+every infinite orbit has zero mass for every invariant probability,
+since its points have equal mass. Thus the ergodic measures are the
+periodic orbit probabilities and the two fixed point masses. Their
+supports are pairwise disjoint. Every finite mixture has a continuous
+decomposition by Lemma~\ref{lem:single}, since the finitely many
+compact supports are separated.
+
+For $f(x)=x_0$ the orbit probabilities all have mean $1/2$. Centring
+ever longer zero blocks at the origin produces label $1/2$ over
+$0^\infty$ in the scalar closure, in addition to the fixed point's
+label $0$. Similarly the labels over $1^\infty$ are $1/2$ and $1$.
+No point has a larger spread, since the labels $0$ and $1$ each
+occur over a single distinct point. Formula \eqref{eq:diam} gives
+error exactly $1/4$ for a positive mixture of all these measures.
+Thus checking every finite mixture cannot replace (2).
+\end{example}
+
+\section{Affine maps and invariant volume}\label{sec:affine}
+We now fix the measure, as in the nilsystem convention. Let $G$ be a
+real Lie group, $B$ a closed subgroup, $X=G/B$ compact, and assume
+there is a $G$-invariant probability $m$. It has full support by
+transitivity. An affine diffeomorphism has the form
+\[
+ T(gB)=a\alpha(g)B,\qquad a\in G,\quad
+ \alpha\in\Aut(G),\quad \alpha(B)=B.
+\]
+It preserves $m$ by uniqueness of invariant probability. No
+connectedness assumption on $G$ is needed.
+
+\begin{theorem}\label{thm:affine}
+Every such $(X,m,T)$ admits a continuous ergodic decomposition.
+For any fixed smooth Riemannian metric on each component, the continuous
+representative of $P_m f$ has componentwise Lipschitz constant at most
+$C_T$ times that of $f$, with $C_T$ independent of $f$.
+\end{theorem}
+
+Here and below a componentwise constant is the maximum over the
+finitely many connected components. We first give the representation
+argument in detail to address discrete time. An invariant vector of a
+time map need not be invariant under the whole flow.
+
+\begin{lemma}\label{lem:log}
+If $A$ is an automorphism of a finite-dimensional real Lie algebra
+$\g$, some positive power $A^q$ is $\exp D$ for a real derivation $D$.
+\end{lemma}
+\begin{proof}
+The subgroup of $\mathbb C^\times$ generated by the eigenvalues is
+finitely generated. Choose $k\ge1$ annihilating its finite torsion
+subgroup. The group generated by the eigenvalues of $A^k$ is then
+free abelian and stable under conjugation. Choose complex logarithms
+on a basis and extend additively to a map $\ell$ on this group.
+Set $b(\lambda)=\ell(\lambda)+\overline{\ell(\bar\lambda)}$.
+Then $b$ is additive on products, commutes with conjugation, and
+$\exp b(\lambda)=\lambda^2$.
+
+On each complex generalized eigenspace $V_\lambda$ of $A^k$, the
+operator $D_s$ of multiplication by $b(\lambda)$ defines, collectively,
+a real derivation. Indeed $[V_\lambda,V_\gamma]\subset V_{\lambda\gamma}$
+(with an absent space read as zero), by equivariance of the bracket
+on the tensor product. Let $S$ act by $\lambda$ on $V_\lambda$.
+The same inclusion makes $S$ a real automorphism. Then
+$U=S^{-1}A^k$ is unipotent and commutes with $D_s$. The terminating
+power series $J=\log U$ is a derivation, since $\exp(tJ)$ preserves
+brackets for nonnegative integral $t$, hence for all real $t$ by
+polynomial identity, and one differentiates at zero. Now
+$\exp(D_s+2J)=S^2U^2=A^{2k}$.
+\end{proof}
+
+\begin{lemma}\label{lem:discrete}
+Let $H$ be a connected simply connected Lie group with Lie algebra
+$\g$, $\theta\in\Aut(H)$, and $\pi$ a strongly continuous unitary
+representation. Suppose the unitary $V$ implements $\theta$, so
+$V\pi(g)V^{-1}=\pi(\theta g)$. There exist $q\ge1$ and a closed
+normal subgroup $N\lhd H$ preserved by $\theta^q$ such that
+\begin{enumerate}
+\item every $V^q$-fixed vector is $N$-fixed,
+\item the powers of $d(\theta^q)$ on $\g/\n$, $\n=\operatorname{Lie}N$,
+are uniformly bounded for all integer exponents.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:log} and integration of Lie algebra automorphisms
+on the simply connected group, we have a one-parameter automorphism
+group $\beta_t$ with $\beta_1=\theta^q$. Put $W=V^q$ and
+$K=H\rtimes_\beta\R$. On vector functions of $t$ with
+$F(t+1)=W^{-1}F(t)$ and square norm integrated over $[0,1)$ use
+\[
+ (\Pi(g)F)(t)=\pi(\beta_{-t}g)F(t),\qquad
+ (\Pi(a_s)F)(t)=F(t-s),\qquad a_s=(e,s).
+\]
+These formulas respect the boundary rule by the implementing identity.
+Translation preserves the norm by periodicity of the squared norm,
+and conjugation by $\Pi(a_s)$ implements $\beta_s$. This is a strongly
+continuous unitary representation of $K$. For the $H$ action this
+follows by dominated convergence, and for translations by first
+using functions continuous with compact support inside $(0,1)$
+and extending by density.
+
+By Moore's theorem \cite[Theorem 1.1]{Moore}, the ad-compact normal
+subgroup for $a_s$ fixes every $a_s$-fixed vector. Take its closure
+$M$. The adjoint action of $a_s$ on $\operatorname{Lie}(K/M)$ has
+relatively compact image, since this holds modulo the original ideal
+and passes to a quotient. Put $N=M\cap H$. It is normal in $K$,
+and $\g/\n$ identifies with the image of $\g$ in
+$\operatorname{Lie}(K/M)$. Restricting the adjoint action proves (2).
+
+For $Wv=v$ the constant function $F(t)=v$ is allowed and is fixed
+by all translations. For each $g\in N$ it follows that
+$\pi(\beta_{-t}g)v=v$ for almost every $t$. Continuity gives equality
+at $t=0$. This proves (1) without restricting a merely measurable
+identity to a chosen time slice.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+Let $H$ act smoothly on a compact manifold with open orbits and
+preserve a full-support probability $m$. For a closed normal subgroup
+$N$ of $H$, let $Q$ be the orthogonal projection in $L^2(m)$ onto the
+$N$-fixed vectors. For $f\in C(X)$ the function $Qf$ has a unique
+continuous representative $h$, pointwise $N$-invariant, with
+\begin{equation}\label{eq:mod}
+ \|h(g\,\cdot)-h\|_\infty\le\|f(g\,\cdot)-f\|_\infty,\qquad g\in H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normality makes the fixed space invariant under all of $H$, so
+$Q$ commutes with $H$. It is a contraction on bounded real functions.
+Indeed truncating a fixed vector to the range
+$[-\|f\|_\infty,\|f\|_\infty]$ preserves invariance and strictly improves
+the squared distance to $f$ if truncation changes it on a set of
+positive measure. This proves \eqref{eq:mod} first in essential norm.
+
+Choose a bounded Borel version $h_0$ of $Qf$. For a nonnegative
+continuous compactly supported function $\phi$ of left Haar integral
+one on $H$, set
+\[
+ h_\phi(x)=\int_H\phi(g)h_0(g^{-1}x)\,dg .
+\]
+The difference $|h_\phi(ax)-h_\phi(x)|$ is bounded uniformly in $x$
+by $\|h_0\|_\infty\int|\phi(ag)-\phi(g)|\,dg$, tending to zero as
+$a\to e$. The orbit maps have local smooth sections since the orbits
+are open. Thus $h_\phi$ is continuous. Fubini and the essential
+estimate give
+\[
+ \|h_\phi-h_0\|_{L^\infty(m)}
+ \le\sup_{g\in\supp\phi}\|f(g^{-1}\,\cdot)-f\|_\infty .
+\]
+Choose such functions with supports shrinking to the identity.
+The approximants are uniformly Cauchy since essential and uniform
+norms agree on continuous functions by full support. Their limit
+represents $Qf$. Full support also gives uniqueness, pointwise
+invariance for each $g\in N$, and \eqref{eq:mod}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:affine}]
+Let $H$ be the simply connected cover of $G^\circ$ acting through
+the covering map. Its orbits are open and connected, hence are the
+components of $X$. The automorphism $g\mapsto a\alpha(g)a^{-1}$ of
+$G^\circ$ lifts to an automorphism $\theta$ of $H$. On complex
+$L^2(m)$ let $\pi(g)f(x)=f(g^{-1}x)$ and $Vf=f\circ T^{-1}$.
+The representation is strongly continuous by density of continuous
+functions, and $V$ implements $\theta$. Take $q,N$ from
+Lemma~\ref{lem:discrete} and write $S=T^q$. Let $P_S$ be projection
+onto the $S$-invariant functions. By Lemma~\ref{lem:discrete}(1), $P_S Q=P_S$.
+
+For $f$ real continuous put $h=Qf$ in the continuous version of
+Lemma~\ref{lem:smooth}. We claim that $h\circ S^n$, $n\ge0$, are
+equicontinuous. Fix a norm on $\g$ and a linear section of $\g/\n$.
+Given $Z\in\g$, lift the class of $d(\theta^{qn})Z$ by this section
+to $Z_n$. By Lemma~\ref{lem:discrete}(2), $\|Z_n\|\le C\|Z\|$ uniformly in $n$. The two
+exponentials coincide modulo $N$. It follows that
+\begin{align*}
+ |h(S^n(\exp Z\,x))-h(S^nx)|
+ &=|h(\exp Z_n\,S^nx)-h(S^nx)|\\
+ &\le\sup_{\|U\|\le C\|Z\|}\|f(\exp U\,\cdot)-f\|_\infty .
+\end{align*}
+The last bound tends to zero with $\|Z\|$. On a finite cover by
+relatively compact coordinate patches inside open orbits, nearby
+$x,y$ can be written $y=\exp Z\,x$ with $\|Z\|\le C' d(x,y)$.
+Indeed, for a local smooth section $s$ of the orbit map take
+$Z=\log(s(y)s(x)^{-1})$ and shrink the patches. This proves the claim.
+If $f$ is componentwise Lipschitz, smoothness of the action on compact
+$X$ makes the last bound at most $C''\Lip(f)\|Z\|$ for small $Z$.
+Subdivision along paths gives the componentwise bound globally.
+
+The averages of $h\circ S^n$ therefore have a uniformly convergent
+subsequence by Arzel\`a--Ascoli. By the Hilbert mean ergodic theorem
+their $L^2$ limit is $P_Sh=P_Sf$. The uniform subsequential limit gives
+a continuous representative with the stated Lipschitz control. On
+the $V^q$-fixed space averaging the $q$ powers of $V$ projects onto
+the $V$-fixed space. Hence
+\[
+ P_m f=\frac1q\sum_{j=0}^{q-1}(P_Sf)\circ T^j
+ \quad\text{in }L^2(m).
+\]
+The fixed space agrees with $L^2(\I)$ modulo null sets, as also follows
+from the pointwise ergodic theorem. The finitely many smooth maps
+$T^j$ preserve the asserted type of bound. This proves the theorem.
+\end{proof}
+
+\section{Horocycle maps}
+Let $H=\PSL_2(\R)$, let $\Gamma$ be a cocompact lattice, and put
+$Z=H/\Gamma$ with invariant probability $m$. Write $u_t$ for the
+class of $\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$.
+Every time map of a one-parameter group of translations on a compact
+homogeneous space with invariant probability is covered by
+Theorem~\ref{thm:affine}, including nonergodic examples. Here we
+spell out the scope for other measures.
+
+\begin{proposition}\label{prop:diagonal}
+Fix $s\ne0$. On $Z$ the map $z\mapsto u_sz$ has a unique invariant
+probability. On $Z^2$ the diagonal map
+$(z,w)\mapsto(u_sz,u_sw)$ admits a full-support invariant probability
+without a continuous ergodic decomposition. This probability is
+invariant under the whole diagonal flow.
+\end{proposition}
+\begin{proof}
+Both $m$ and $m\otimes m$ are ergodic for the respective time maps.
+Here is a direct deduction from \cite[Theorem 1.1]{Moore}. A fixed
+vector for time $s$ has a continuous periodic vector orbit under the
+flow. Its Fourier coefficients over a period are eigenvectors of the
+flow, and their Fej\'er sums recover the vector at time zero. Hence the
+ad-compact normal subgroup fixes the vector. In the simple algebra
+$\mathfrak{sl}_2(\R)$ the adjoint unipotent flow is unbounded, since
+with the standard basis $E,H_0,F$ we have
+$\Ad(u_t)F=F+tH_0-t^2E$. In the product algebra the projection to
+each simple factor has that same property. Ideals of a direct sum of
+these simple algebras are sums of factors. Thus in each case the only
+ideal permitting a relatively compact quotient action is the whole
+algebra. Every fixed vector is invariant under the transitive ambient
+group, hence constant almost everywhere. For example this last claim
+follows by applying Lemma~\ref{lem:smooth} with the entire group to
+continuous functions and then using density.
+
+On $Z$, average any $u_s$-invariant probability under $u_t$ over
+one period $|s|$. This is flow-invariant and hence equals $m$ by
+Furstenberg's unique ergodicity theorem \cite{Furst}. Each translate
+is $u_s$-invariant. Since $m$ is extreme among such probabilities,
+almost every translate must equal $m$ (otherwise split the barycentre
+using a separating continuous observable). Continuity in $t$ gives
+the original probability $m$.
+
+On $Z^2$, with $\Delta z=(z,z)$, take
+\[
+ \mu=\tfrac12(m\otimes m)+\tfrac12\Delta_*m .
+\]
+The two summands are distinct ergodic probabilities, since the
+diagonal system on $\Delta Z$ is conjugate to the single copy. The
+product has full support and the diagonal is proper. Thus over each
+diagonal point $R_\mu$ contains both labels, by the countable-mixture
+argument of \eqref{eq:full}. Lemma~\ref{lem:single} applies. For the
+observable $f(z,w)=d_Z(z,w)$ the exact continuous approximation error
+is $\tfrac12\int f\,d(m\otimes m)>0$ by \eqref{eq:diam}.
+\end{proof}
+
+The negative example is a diagonal unipotent translation on the
+compact homogeneous space $(H\times H)/(\Gamma\times\Gamma)$.
+The restriction to a single classical compact surface has the positive
+answer above. For continuous time the same invariant-volume conclusion
+holds for a homogeneous flow. In fact first project onto invariants
+of time one by Theorem~\ref{thm:affine}, then average the continuous
+representative over $[0,1]$. On that fixed space the flow acts through
+the circle, so the result is the projection onto flow invariants.
+The two ergodic summands in Proposition~\ref{prop:diagonal} remain
+ergodic for the flow.
+
+\section*{Verification scope}
+The accompanying Lean development checks the scalar support criterion
+for actual conditional expectations, the exact Lipschitz feasibility
+argument, the intersecting-support obstruction and the simultaneous
+closed-set test for weighted mixtures.
+The interpretation via the ergodic decomposition theorem, the
+dynamical arguments and the Lie theory are proved in the text.
+The finite checks compare the envelope to difference constraints,
+test Example~\ref{ex:cycles} on finite blocks, and check the adjoint
+calculation. They do not decide any infinite limit.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\bibitem{DW}
+T.~Downarowicz and B.~Weiss,
+\href{https://arxiv.org/abs/2101.04967}{When all points are generic for
+ergodic measures}, Bull. Pol. Acad. Sci. Math. \textbf{68} (2020), 117--132.
+
+\bibitem{Furst}
+H.~Furstenberg,
+The unique ergodicity of the horocycle flow,
+in \emph{Recent Advances in Topological Dynamics},
+Lecture Notes in Math. \textbf{318}, Springer, 1973, 95--115.
+
+\bibitem{K}
+B.~Kra, J.~Moreira, F.~K.~Richter and D.~Robertson,
+\href{https://doi.org/10.1090/jams/1030}{Infinite sumsets in sets with
+positive density}, J. Amer. Math. Soc. \textbf{37} (2024), 637--682.
+
+\bibitem{McShane}
+E.~J.~McShane, \href{https://doi.org/10.1090/S0002-9904-1934-05978-0}{Extension of range of functions},
+Bull. Amer. Math. Soc. \textbf{40} (1934), 837--842.
+
+\bibitem{Moore}
+C.~C.~Moore,
+\href{https://msp.org/pjm/1980/86-1/pjm-v86-n1-p10-s.pdf}{The Mautner
+phenomenon for general unitary representations},
+Pacific J. Math. \textbf{86} (1980), 155--169.
+
+\bibitem{Starkov}
+A.~N.~Starkov,
+\href{https://www.mathnet.ru/eng/sm1678}{Ergodic decomposition of flows on
+homogeneous spaces of finite volume},
+Math. USSR-Sb. \textbf{68} (1991), 483--502.
+
+\bibitem{XZ}
+L.~Xu and L.~Zheng,
+\href{https://arxiv.org/abs/2101.05935}{Weak mean equicontinuity for a
+countable discrete amenable group action},
+J. Dynam. Differential Equations \textbf{36} (2024).
+\end{thebibliography}
+\endgroup
+\end{document}
