@@ -1,5 +1,7 @@
 # Continuous ergodic decompositions and a single test measure
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25554453.svg)](https://doi.org/10.5281/zenodo.25554453)
+
 **Yuanhongde Wang** · Independent preprint · 15 December 2026
 
 [Paper](paper/main.pdf) · [Source question](TARGET.md) · [Adversarial review](REVIEW.md) · [Lean proofs](lean/Decomposition.lean) · [Exact checks](verification/README.md)
